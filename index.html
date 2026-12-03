@@ -281,7 +281,7 @@ body.admin .site{display:none}body.admin .adm{display:block}
   <button class="tab" role="tab" aria-selected="false" data-f="day">رحلات اليوم الواحد</button>
   <button class="tab" role="tab" aria-selected="false" data-f="multi">رحلات أيام</button>
  </div>
- <div class="grid" id="tripGrid"></div>
+ <div class="grid" id="tripGrid"><div class="empty" style="grid-column:1/-1">جاري تحميل الرحلات...</div></div>
 </div></section>
 
 <section class="band dests" id="dest"><div class="wrap">
@@ -508,7 +508,8 @@ function demoApi(b){
 }
 async function loadPublic(){
   if(DEMO_MODE){DB=demoDB();$("#demoBar").hidden=false;return}
-  try{const r=await fetch(CONFIG.API_URL+"?action=data");DB=await r.json()}catch(e){DB=JSON.parse(JSON.stringify(DEMO));console.warn(e)}
+  const c=store.get("ye_cache"); if(c&&c.trips){DB=c;renderSite()}
+  try{const r=await fetch(CONFIG.API_URL+"?action=data");DB=await r.json();if(DB&&DB.trips)store.set("ye_cache",DB)}catch(e){if(!c)DB=JSON.parse(JSON.stringify(DEMO));console.warn(e)}
 }
 
 /* ================== رسومات بديلة لو مفيش صورة ================== */
