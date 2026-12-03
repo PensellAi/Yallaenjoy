@@ -752,7 +752,8 @@ async function route(){closeModal();
 }
 $("#yr").textContent=new Date().getFullYear();$("#toSheet").href=CONFIG.SHEET_URL;
 window.addEventListener("hashchange",route);
-loadPublic().then(()=>{renderSite();route()});
+if(location.hash==="#admin")route();
+loadPublic().then(()=>{renderSite();if(location.hash!=="#admin")route()});
 }
 </script>
 </body>
